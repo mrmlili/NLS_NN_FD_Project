@@ -77,13 +77,20 @@ and exports the tables, figures, and summaries supported by those inputs.
 It does not retrain the neural models or regenerate the original evaluation
 datasets.
 
-The inspected v1.0.0 repository snapshot does not contain the original
-producer/evaluator workflows for TEST29, TEST37, TEST38S, or the archived
-Table S1 metrics. The paired TEST29 analysis reported in the later
-manuscript revision is a validated reconstruction from the pinned
-generator and archived seed summaries, not recovery of the original
-production workflow. Therefore, archived outputs can be inspected, but
-all evaluation workflows cannot be rerun end-to-end from this snapshot
+The inspected v1.0.0 repository snapshot does not contain the
+complete original producer/evaluator workflows for TEST29, TEST37,
+TEST38S, or the archived Table S1 metrics. For TEST29, the snapshot
+includes a limited evaluator for one independent $N=512$ group
+(200 realizations, seed 20260825); it does not provide the complete
+five-group evaluation stream or the paired analysis workflow. The
+dedicated TEST37 and TEST38S producer/evaluator workflows and the
+Table S1 metrics producer are absent from this snapshot.
+
+The paired TEST29 analysis reported in the later manuscript revision
+is a validated reconstruction from the pinned generator and archived
+seed summaries, not recovery of the original production workflow.
+Therefore, archived outputs can be inspected, but the complete set of
+evaluation workflows cannot be rerun end-to-end from this snapshot
 alone.
 
 The paired FD4 and symmetry-audit materials prepared for manuscript
