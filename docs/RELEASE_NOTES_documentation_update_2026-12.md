@@ -15,7 +15,7 @@ This branch is an additive update based on the immutable v1.0.0 release snapshot
 4. README states that the 15-entry manifest is a selected-artifact checksum manifest, not a complete inventory.
 5. README clarifies that `requirements.txt` contains minimum dependency versions, not an exact environment lock.
 6. Comments in `src/nn_data.py` distinguish the exactly periodic phase, the finite Gaussian image sum (generally not exactly periodic), and the periodic-indexed finite-difference grid convention. The boundary-mismatch comment makes no unquantified smallness claim. No numerical operation, parameter, random draw, formula, or output is changed.
-7. `scripts/train_nn_fd_v3.py` now resolves the model import from the repository `src/` directory and its data/output paths from the repository root, independent of the current working directory.
+7. `scripts/train_nn_fd_v3.py` now resolves the model import from the repository `src/` directory and its data/output paths from the repository root, independent of the current working directory. Before loading data or training, it refuses to run if any of its three canonical output artifacts already exists, preventing accidental overwrite. This guard has been reviewed statically but not runtime-tested.
 
 ## Explicit non-changes
 
