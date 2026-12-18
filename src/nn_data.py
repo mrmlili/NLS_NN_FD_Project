@@ -1,6 +1,6 @@
 """
 ======================================================================
-NN-FD DATA GENERATION — PERIODICALLY CONSISTENT VERSION
+NN-FD DATA GENERATION — FINITE-IMAGE PERIODIZATION
 ======================================================================
 
 Project:
@@ -19,9 +19,10 @@ and therefore the final learned operator is:
     Dxx_NNFD(u) = Dxx_FD(u) + Correction_NN(u)
 
 Important:
-    The training functions are now explicitly periodic so that they are
-    mathematically consistent with the periodic finite-difference
-    operator based on np.roll().
+    The complex phase factor is exactly periodic over the domain length L.
+    The Gaussian envelope is a finite truncation of an infinite periodic
+    image sum and is generally not exactly periodic. The finite-difference
+    operator still uses periodic indexing through np.roll().
 ======================================================================
 """
 
@@ -45,11 +46,10 @@ SAMPLES_PER_N = 200
 
 STENCIL_RADIUS = 2
 
-# Number of periodic image copies used to periodize the Gaussian.
-#
-# The exact periodized Gaussian is an infinite image sum. A finite
-# truncation with sufficiently many image copies gives machine-level
-# periodic consistency for the present parameter ranges.
+# Number of image shifts on each side in the finite Gaussian image sum.
+# The infinite image sum is periodic; the finite truncation used here
+# is generally not exactly periodic. The boundary mismatch is not
+# identically zero and depends on the parameter values and truncation.
 PERIODIZATION_TERMS = 8
 
 
@@ -71,7 +71,7 @@ PHASE_MAX = 2.0 * np.pi
 
 
 # =====================================================================
-# Exact periodic function and exact second derivative
+# Finite-image state and its exact analytical second derivative
 # =====================================================================
 
 def generate_function_with_derivative(x, rng):
@@ -107,13 +107,11 @@ def generate_function_with_derivative(x, rng):
     )
 
     # --------------------------------------------------------------
-    # Periodized Gaussian envelope
+    # Finite-image Gaussian envelope
     #
-    # E_p(x) = sum_m exp(-((x-center-mL)/width)^2)
-    #
-    # This is periodic:
-    #
-    # E_p(x+L) = E_p(x)
+    # E_p(x) = sum_{m=-M}^{M} exp(-((x-center-mL)/width)^2)
+    # The corresponding infinite image sum is periodic, but this finite
+    # truncation is generally not exactly periodic.
     # --------------------------------------------------------------
 
     m = np.arange(
@@ -136,7 +134,7 @@ def generate_function_with_derivative(x, rng):
         axis=1
     )
 
-    # First derivative of periodized envelope
+    # First derivative of the finite-image envelope
 
     E_x = np.sum(
         E_terms
@@ -146,7 +144,7 @@ def generate_function_with_derivative(x, rng):
         axis=1
     )
 
-    # Second derivative of periodized envelope
+    # Second derivative of the finite-image envelope
 
     E_xx = np.sum(
         E_terms
@@ -318,7 +316,7 @@ def generate_dataset():
     N_all = []
 
     print("=" * 72)
-    print("NN-FD PERIODIC DATASET GENERATION")
+    print("NN-FD FINITE-IMAGE DATASET GENERATION")
     print("=" * 72)
 
     print()
@@ -363,17 +361,18 @@ def generate_dataset():
             SAMPLES_PER_N
         ):
 
-            # Periodic grid
+            # Periodic-indexed grid convention
             #
-            # Endpoint x=L/2 is excluded, as standard for a periodic
-            # grid. The point x=-L/2 is identified periodically with
-            # x=L/2.
+            # The endpoint x=L/2 is excluded. The finite-difference
+            # stencil wraps indices across the domain boundary; this
+            # indexing convention does not imply that the finite-image
+            # state itself is exactly periodic.
             x = (
                 -L / 2.0
                 + dx * np.arange(N)
             )
 
-            # Exact periodic function
+            # Finite-image state and its exact analytical second derivative
             u, u_xx_exact = (
                 generate_function_with_derivative(
                     x,

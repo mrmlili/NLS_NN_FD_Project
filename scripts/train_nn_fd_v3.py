@@ -15,7 +15,6 @@ Target:
 """
 
 from pathlib import Path
-import os
 import sys
 
 import numpy as np
@@ -28,12 +27,11 @@ from torch.utils.data import TensorDataset, DataLoader
 # Project root
 # =========================================================
 
-PROJECT_ROOT = os.path.abspath(
-    os.path.dirname(__file__)
-)
+REPO_ROOT = Path(__file__).resolve().parents[1]
+SRC_DIR = REPO_ROOT / "src"
 
-if PROJECT_ROOT not in sys.path:
-    sys.path.insert(0, PROJECT_ROOT)
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
 
 
 from nn_model_v3 import (
@@ -48,13 +46,9 @@ from nn_model_v3 import (
 
 SEED = 42
 
-DATA_FILE = Path(
-    "data"
-) / "nn_fd" / "nn_fd_training_data.npz"
+DATA_FILE = REPO_ROOT / "data" / "nn_fd" / "nn_fd_training_data.npz"
 
-MODEL_DIR = Path(
-    "data"
-) / "nn_fd"
+MODEL_DIR = REPO_ROOT / "data" / "nn_fd"
 
 MODEL_FILE = (
     MODEL_DIR
@@ -191,6 +185,23 @@ def main():
     print("=" * 78)
     print("NN-FD V3 — RESOLUTION-AWARE TRAINING")
     print("=" * 78)
+
+    # Protect canonical V3 artifacts from accidental overwrite.
+    protected_outputs = (
+        MODEL_FILE,
+        STATS_FILE,
+        RESULT_FILE,
+    )
+    existing_outputs = [
+        output_path for output_path in protected_outputs if output_path.exists()
+    ]
+    if existing_outputs:
+        details = "\n".join(f"  - {output_path}" for output_path in existing_outputs)
+        raise FileExistsError(
+            "Refusing to overwrite existing V3 artifacts. "
+            "Back up or move these files explicitly before retraining:\n"
+            + details
+        )
 
     device = torch.device("cpu")
 

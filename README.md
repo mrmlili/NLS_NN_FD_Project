@@ -18,7 +18,9 @@ One-Dimensional Cubic Focusing Nonlinear Schrödinger Equation**
 - `results/`: selected manuscript tables and result summaries.
 - `figures/`: manuscript figures.
 - `REPRODUCIBILITY_MANIFEST.csv`: metadata and SHA256 values for 15
-  archived data and model artifacts.
+  selected archived data, model, and evaluation artifacts. This is a
+  selected-artifact checksum manifest, not a complete inventory of all
+  source files, scripts, figures, audit outputs, or environment components.
 
 ## Requirements
 
@@ -59,24 +61,64 @@ and a summary under:
 
 This is a result-export workflow; it does not retrain the neural models.
 
-Training and evaluation scripts are also provided. Scripts using
-repository-relative data and output paths should be launched from the
-repository root. Training scripts may overwrite checkpoints; preserve
-canonical artifacts before conducting a new training run.
+Training and evaluation scripts are also provided. The V3 training
+script resolves inputs and outputs relative to the repository root and
+refuses to start if any of its canonical checkpoint, normalization, or
+training-history outputs already exists. Back up or move those files
+explicitly before retraining. Other training scripts may have different
+overwrite behavior; preserve canonical artifacts before running them.
 
 ## Reproducibility
 
 Archived arrays, checkpoints, normalization parameters, source files,
 and exported manuscript results support inspection and reproduction of
-the reported operator-level experiments.
+the results directly supported by those archived inputs.
 
-No claim is made that every end-to-end experiment was rerun while
-preparing this release.
+The script `scripts/paper_results_final.py` reads archived NPZ inputs
+and exports the tables, figures, and summaries supported by those inputs.
+It does not retrain the neural models or regenerate the original evaluation
+datasets.
+
+The inspected v1.0.0 repository snapshot does not contain the
+complete original producer/evaluator workflows for TEST29, TEST37,
+TEST38S, or the archived Table S1 metrics. For TEST29, the snapshot
+includes a limited evaluator for one independent `N=512` group
+(200 realizations, seed 20260825); it does not provide the complete
+five-group evaluation stream or the paired analysis workflow. The
+dedicated TEST37 and TEST38S producer/evaluator workflows and the
+Table S1 metrics producer are absent from this snapshot.
+
+The paired TEST29 analysis reported in the later manuscript revision
+is a validated reconstruction from the pinned generator and archived
+seed summaries, not recovery of the original production workflow.
+Therefore, archived outputs can be inspected, but the complete set of
+evaluation workflows cannot be rerun end-to-end from this snapshot
+alone.
+
+The paired FD4 and symmetry-audit materials prepared for manuscript
+Revision v7 are not part of the v1.0.0 Zenodo release. They must be cited
+or linked separately if they are subsequently deposited or supplied as
+journal supplementary files.
+
+The file `requirements.txt` specifies minimum dependency versions, not
+an exact environment lock. The original software environment is not fully
+recoverable from this release.
 
 ## Citation
 
-Please cite the associated research work and identify the repository
-version used. A persistent archive DOI will be added after registration.
+Please cite the version-specific v1.0.0 software release:
+
+Jalili, M. (2026). *mrmlili/NLS_NN_FD_Project: NN-FF-FD-RA Research
+Code and Data Release* (Version v1.0.0) [Computer software]. Zenodo.
+https://doi.org/10.5281/zenodo.24176760
+
+Version-specific DOI: `10.5281/zenodo.24176760`.
+Concept DOI (all versions): `10.5281/zenodo.24176759`.
+
+The v1.0.0 release corresponds to GitHub tag `v1.0.0`, which resolves
+to commit `b4e2d2dc8253d6a64bdf8d3c11b99032b1342ed0`. For reproducibility,
+cite the version-specific DOI and identify any later repository commit
+used for additional analyses.
 
 ## Licenses
 
