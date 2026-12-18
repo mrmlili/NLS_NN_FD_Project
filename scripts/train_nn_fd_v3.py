@@ -196,10 +196,10 @@ def main():
         output_path for output_path in protected_outputs if output_path.exists()
     ]
     if existing_outputs:
-        details = "\\n".join(f"  - {output_path}" for output_path in existing_outputs)
+        details = "\n".join(f"  - {output_path}" for output_path in existing_outputs)
         raise FileExistsError(
             "Refusing to overwrite existing V3 artifacts. "
-            "Back up or move these files explicitly before retraining:\\n"
+            "Back up or move these files explicitly before retraining:\n"
             + details
         )
 
