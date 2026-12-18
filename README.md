@@ -61,10 +61,12 @@ and a summary under:
 
 This is a result-export workflow; it does not retrain the neural models.
 
-Training and evaluation scripts are also provided. Scripts using
-repository-relative data and output paths should be launched from the
-repository root. Training scripts may overwrite checkpoints; preserve
-canonical artifacts before conducting a new training run.
+Training and evaluation scripts are also provided. The V3 training
+script resolves inputs and outputs relative to the repository root and
+refuses to start if any of its canonical checkpoint, normalization, or
+training-history outputs already exists. Back up or move those files
+explicitly before retraining. Other training scripts may have different
+overwrite behavior; preserve canonical artifacts before running them.
 
 ## Reproducibility
 
