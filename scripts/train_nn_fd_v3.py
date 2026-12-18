@@ -186,6 +186,23 @@ def main():
     print("NN-FD V3 — RESOLUTION-AWARE TRAINING")
     print("=" * 78)
 
+    # Protect canonical V3 artifacts from accidental overwrite.
+    protected_outputs = (
+        MODEL_FILE,
+        STATS_FILE,
+        RESULT_FILE,
+    )
+    existing_outputs = [
+        output_path for output_path in protected_outputs if output_path.exists()
+    ]
+    if existing_outputs:
+        details = "\\n".join(f"  - {output_path}" for output_path in existing_outputs)
+        raise FileExistsError(
+            "Refusing to overwrite existing V3 artifacts. "
+            "Back up or move these files explicitly before retraining:\\n"
+            + details
+        )
+
     device = torch.device("cpu")
 
     print()
