@@ -361,11 +361,12 @@ def generate_dataset():
             SAMPLES_PER_N
         ):
 
-            # Periodic grid
+            # Periodic-indexed grid convention
             #
-            # Endpoint x=L/2 is excluded, as standard for a periodic
-            # grid. The point x=-L/2 is identified periodically with
-            # x=L/2.
+            # The endpoint x=L/2 is excluded. The finite-difference
+            # stencil wraps indices across the domain boundary; this
+            # indexing convention does not imply that the finite-image
+            # state itself is exactly periodic.
             x = (
                 -L / 2.0
                 + dx * np.arange(N)
