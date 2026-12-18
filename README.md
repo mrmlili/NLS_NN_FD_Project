@@ -18,7 +18,9 @@ One-Dimensional Cubic Focusing Nonlinear Schrödinger Equation**
 - `results/`: selected manuscript tables and result summaries.
 - `figures/`: manuscript figures.
 - `REPRODUCIBILITY_MANIFEST.csv`: metadata and SHA256 values for 15
-  archived data and model artifacts.
+  selected archived data, model, and evaluation artifacts. This is a
+  selected-artifact checksum manifest, not a complete inventory of all
+  source files, scripts, figures, audit outputs, or environment components.
 
 ## Requirements
 
@@ -68,15 +70,46 @@ canonical artifacts before conducting a new training run.
 
 Archived arrays, checkpoints, normalization parameters, source files,
 and exported manuscript results support inspection and reproduction of
-the reported operator-level experiments.
+the results directly supported by those archived inputs.
 
-No claim is made that every end-to-end experiment was rerun while
-preparing this release.
+The script `scripts/paper_results_final.py` reads archived NPZ inputs
+and exports the tables, figures, and summaries supported by those inputs.
+It does not retrain the neural models or regenerate the original evaluation
+datasets.
+
+The inspected v1.0.0 repository snapshot does not contain the original
+producer/evaluator workflows for TEST29, TEST37, TEST38S, or the archived
+Table S1 metrics. The paired TEST29 analysis reported in the later
+manuscript revision is a validated reconstruction from the pinned
+generator and archived seed summaries, not recovery of the original
+production workflow. Therefore, archived outputs can be inspected, but
+all evaluation workflows cannot be rerun end-to-end from this snapshot
+alone.
+
+The paired FD4 and symmetry-audit materials prepared for manuscript
+Revision v7 are not part of the v1.0.0 Zenodo release. They must be cited
+or linked separately if they are subsequently deposited or supplied as
+journal supplementary files.
+
+The file `requirements.txt` specifies minimum dependency versions, not
+an exact environment lock. The original software environment is not fully
+recoverable from this release.
 
 ## Citation
 
-Please cite the associated research work and identify the repository
-version used. A persistent archive DOI will be added after registration.
+Please cite the version-specific v1.0.0 software release:
+
+Jalili, M. (2026). *mrmlili/NLS_NN_FD_Project: NN-FF-FD-RA Research
+Code and Data Release* (Version v1.0.0) [Computer software]. Zenodo.
+https://doi.org/10.5281/zenodo.24176760
+
+Version-specific DOI: `10.5281/zenodo.24176760`.
+Concept DOI (all versions): `10.5281/zenodo.24176759`.
+
+The v1.0.0 release corresponds to GitHub tag `v1.0.0`, which resolves
+to commit `b4e2d2dc8253d6a64bdf8d3c11b99032b1342ed0`. For reproducibility,
+cite the version-specific DOI and identify any later repository commit
+used for additional analyses.
 
 ## Licenses
 
