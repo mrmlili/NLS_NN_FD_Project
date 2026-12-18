@@ -48,8 +48,8 @@ STENCIL_RADIUS = 2
 
 # Number of image shifts on each side in the finite Gaussian image sum.
 # The infinite image sum is periodic; the finite truncation used here
-# is generally not exactly periodic. Its boundary mismatch is small
-# over the parameter ranges considered, but is not identically zero.
+# is generally not exactly periodic. The boundary mismatch is not
+# identically zero and depends on the parameter values and truncation.
 PERIODIZATION_TERMS = 8
 
 
