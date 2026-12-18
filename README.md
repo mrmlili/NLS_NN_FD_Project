@@ -80,7 +80,7 @@ datasets.
 The inspected v1.0.0 repository snapshot does not contain the
 complete original producer/evaluator workflows for TEST29, TEST37,
 TEST38S, or the archived Table S1 metrics. For TEST29, the snapshot
-includes a limited evaluator for one independent $N=512$ group
+includes a limited evaluator for one independent `N=512` group
 (200 realizations, seed 20260825); it does not provide the complete
 five-group evaluation stream or the paired analysis workflow. The
 dedicated TEST37 and TEST38S producer/evaluator workflows and the
